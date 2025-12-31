@@ -1,0 +1,13 @@
+<template>
+  <template if:true={found}>
+    <h1 class="header success">Account Found !!!!</h1>
+    <div class="account-details">
+      <h1 class="detail">Account Id: {accObj.Id}</h1>
+      <h1 class="detail">Account Name: {accObj.Name}</h1>
+      <h1 class="detail">Account Rating: {accObj.Rating}</h1>
+    </div>
+  </template>
+  <template if:false={found}>
+    <h1 class="header error">No Account with this Name</h1>
+  </template>
+</template>

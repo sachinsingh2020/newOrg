@@ -1,0 +1,32 @@
+.header {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  margin: 1rem 0;
+}
+
+.header.success {
+  color: #28a745;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.header.error {
+  color: #dc3545;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.account-details {
+  background-color: #f1f1f1;
+  border-radius: 8px;
+  padding: 1rem;
+  max-width: 400px;
+  margin: 0 auto;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.account-details .detail {
+  font-size: 1.1rem;
+  color: #333;
+  margin: 0.5rem 0;
+}

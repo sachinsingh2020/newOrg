@@ -1,0 +1,56 @@
+<template>
+  <lightning-card>
+    <div class="card">
+      <lightning-input
+        type="text"
+        name="firstName"
+        label="First Name"
+        value={firstName}
+        onchange={handleInputChange}
+      ></lightning-input>
+      <lightning-input
+        type="text"
+        name="lastName"
+        label="Last Name"
+        value={lastName}
+        onchange={handleInputChange}
+      ></lightning-input>
+
+      <div class="btnDiv">
+        <lightning-button
+          variant="brand"
+          onclick={handleShowFullName}
+          label="Show Full Name"
+        >
+        </lightning-button>
+
+        <lightning-button
+          variant="brand"
+          onclick={handleClear}
+          label="Clear"
+          class="clearButton"
+        >
+        </lightning-button>
+
+        <lightning-button
+          variant="brand"
+          onclick={handleClearList}
+          label="Clear List"
+          class="clearButton"
+        >
+        </lightning-button>
+      </div>
+
+      <div class="fullnameClass">
+        <p>FullName: {myFullName}</p>
+      </div>
+
+      <div class="fullnameClass">
+        <div>List of Full Names Until Now</div>
+        <template for:each={fullNameStack} for:item="name" for:index="index">
+          <p key={name}>{name}</p>
+        </template>
+      </div>
+    </div>
+  </lightning-card>
+</template>

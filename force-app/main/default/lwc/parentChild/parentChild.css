@@ -1,0 +1,21 @@
+.container {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.input-section {
+  display: flex;
+  justify-content: center;
+}
+
+.account-input {
+  width: 100%;
+  max-width: 400px;
+}
+
+.record-component-section {
+  display: flex;
+  justify-content: center;
+}

@@ -1,0 +1,19 @@
+<template>
+  <lightning-card
+    title="Most Recent Opportunity & Primary Contact"
+    icon-name="standard:account"
+  >
+    <div class="container">
+      <div class="section">
+        <h1>Most Recent Opportunity</h1>
+        <div class="detail">Opportunity Name: {oppObject.Name}</div>
+        <div class="detail">Opportunity Amount: {oppObject.Amount}</div>
+        <div class="detail">Opportunity Close Date: {oppObject.CloseDate}</div>
+      </div>
+      <div class="section">
+        <h1>Primary Contact</h1>
+        <div class="detail">Contact Last Name: {contObject.LastName}</div>
+      </div>
+    </div>
+  </lightning-card>
+</template>

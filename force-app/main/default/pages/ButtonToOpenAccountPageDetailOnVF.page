@@ -1,0 +1,15 @@
+<apex:page standardController="Account">
+    <apex:form >
+    	<apex:pageBlock title="Account Information">
+            <apex:pageBlockSection >
+            	<apex:outputField value="{!Account.Name}"/>
+                <apex:outputField value="{!Account.Phone}"/>
+                <apex:outputField value="{!Account.Industry}"/>
+                <apex:outputField value="{!Account.AnnualRevenue}"/>
+                <apex:outputField value="{!Account.Type}"/>
+            </apex:pageBlockSection>
+        	
+        </apex:pageBlock>
+    </apex:form>
+    
+</apex:page>

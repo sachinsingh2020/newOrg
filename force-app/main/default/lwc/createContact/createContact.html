@@ -1,0 +1,63 @@
+<template>
+  <template if:false={isFlowVisible}>
+    <lightning-card title="Create Contact" icon-name="standard:contact">
+      <template if:false={finalStep}>
+        <div class="container">
+          <div class="inputDiv">
+            <lightning-input
+              type="text"
+              name="firstName"
+              label="Enter First Name"
+              value={firstName}
+              onchange={handleOnChange}
+            ></lightning-input>
+          </div>
+          <div class="inputDiv">
+            <lightning-input
+              type="text"
+              name="lastName"
+              label="Enter Last Name"
+              value={lastName}
+              onchange={handleOnChange}
+              required
+            ></lightning-input>
+          </div>
+          <div class="inputDiv">
+            <lightning-input
+              type="text"
+              name="email"
+              label="Enter Email"
+              value={email}
+              onchange={handleOnChange}
+            ></lightning-input>
+          </div>
+
+          <div class="btn">
+            <lightning-button
+              variant="brand"
+              onclick={handleCreateButton}
+              label="Create Contact"
+            >
+            </lightning-button>
+          </div>
+        </div>
+      </template>
+      <template if:true={finalStep}>
+        <div class="container">
+          <div class="textValue">{textValue}</div>
+        </div>
+      </template>
+    </lightning-card>
+  </template>
+
+  <template if:true={isFlowVisible}>
+    <lightning-card>
+      <lightning-flow
+        flow-api-name="lwc_with_contact"
+        flow-input-variables={flowInputVariables}
+        onstatuschange={handleStatusChange}
+      >
+      </lightning-flow>
+    </lightning-card>
+  </template>
+</template>

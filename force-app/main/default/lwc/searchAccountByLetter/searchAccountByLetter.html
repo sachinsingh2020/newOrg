@@ -1,0 +1,23 @@
+<template>
+  <lightning-card title="Search Account by Letter" icon-name="standard:account">
+    <div class="container">
+      <div class="letter-filter">
+        <template for:each={letters} for:item="letter">
+          <p key={letter} class="letter" onclick={handleLetterClick}>
+            {letter}
+          </p>
+          <p key={letter}>|</p>
+        </template>
+      </div>
+      <lightning-card>
+        <lightning-datatable
+          key-field="id"
+          data={newArray}
+          columns={columns}
+          hide-checkbox-column="true"
+        >
+        </lightning-datatable>
+      </lightning-card>
+    </div>
+  </lightning-card>
+</template>

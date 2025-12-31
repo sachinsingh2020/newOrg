@@ -1,0 +1,23 @@
+<template>
+  <lightning-card>
+    <lightning-input
+      type="text"
+      name="accountName"
+      label="Enter Account Name"
+      value={accountName}
+      onchange={handleOnChange}
+    >
+    </lightning-input>
+    <lightning-button
+      variant="brand"
+      onclick={findAccountDetails}
+      label="Find Details of This Account Name"
+    >
+    </lightning-button>
+    <div>
+      <div>Account Name: {accountName}</div>
+      <div>Account Id: {accountId}</div>
+      <div>Account Type: {accountType}</div>
+    </div>
+  </lightning-card>
+</template>

@@ -1,0 +1,15 @@
+.container {
+  padding: 0 1rem;
+}
+
+.btn {
+  margin-top: 1rem;
+}
+.inputDiv {
+  margin-top: 1rem;
+}
+.textValue {
+  font-weight: bold;
+  font-size: 25px;
+  color: rgb(11, 72, 72);
+}

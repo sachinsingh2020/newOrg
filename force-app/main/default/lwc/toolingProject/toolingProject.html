@@ -1,0 +1,100 @@
+<template>
+  <!-- ============== PAGE 1 ============== -->
+  <template if:true={page1}>
+    <lightning-card title="Choose an Object">
+      <div class="page1-container">
+        <h2 class="page-heading">Step 1: Select an Object</h2>
+
+        <lightning-combobox
+          class="object-combobox"
+          name="objectList"
+          label="Select Object"
+          value={selectedValue}
+          placeholder="Choose an option"
+          options={ObjectList}
+          onchange={handleChange}
+        ></lightning-combobox>
+
+        <div class="btn-container">
+          <div class="btn">
+            <lightning-button
+              label="Next"
+              variant="brand"
+              onclick={handleNextPage1}
+            ></lightning-button>
+          </div>
+        </div>
+      </div>
+    </lightning-card>
+  </template>
+
+  <!-- ============== PAGE 2 ============== -->
+  <template if:true={page2}>
+    <lightning-card title="Metadata for {selectedValue}">
+      <div class="page2-container">
+        <lightning-button
+          label="Back"
+          onclick={handleBack}
+          class="back-btn"
+        ></lightning-button>
+
+        <!-- Loader -->
+        <template if:true={isLoading}>
+          <div class="spinner-container">
+            <lightning-spinner
+              alternative-text="Loading metadata"
+              size="medium"
+            ></lightning-spinner>
+          </div>
+        </template>
+
+        <!-- Metadata Results -->
+        <template if:false={isLoading}>
+          <!-- Apex Triggers -->
+          <h2 class="section-title">Apex Triggers</h2>
+          <template if:true={metadata.triggers.length}>
+            <template for:each={metadata.triggers} for:item="t">
+              <p key={t.Id}>{t.Name}</p>
+            </template>
+          </template>
+          <template if:false={metadata.triggers.length}>
+            <p>No triggers found.</p>
+          </template>
+
+          <!-- Apex Classes -->
+          <h2 class="section-title">Apex Classes</h2>
+          <template if:true={metadata.classes.length}>
+            <template for:each={metadata.classes} for:item="c">
+              <p key={c.Id}>{c.Name}</p>
+            </template>
+          </template>
+          <template if:false={metadata.classes.length}>
+            <p>No classes found.</p>
+          </template>
+
+          <!-- Validation Rules -->
+          <h2 class="section-title">Validation Rules</h2>
+          <template if:true={metadata.validationRules.length}>
+            <template for:each={metadata.validationRules} for:item="vr">
+              <p key={vr.Id}>{vr.FullName}</p>
+            </template>
+          </template>
+          <template if:false={metadata.validationRules.length}>
+            <p>No validation rules found.</p>
+          </template>
+
+          <!-- Flows -->
+          <h2 class="section-title">Flows</h2>
+          <template if:true={metadata.flows.length}>
+            <template for:each={metadata.flows} for:item="f">
+              <p key={f.Id}>{f.DeveloperName}</p>
+            </template>
+          </template>
+          <template if:false={metadata.flows.length}>
+            <p>No flows found.</p>
+          </template>
+        </template>
+      </div>
+    </lightning-card>
+  </template>
+</template>

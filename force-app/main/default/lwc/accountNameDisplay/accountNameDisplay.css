@@ -1,0 +1,20 @@
+.container {
+  padding: 1rem;
+  text-align: center;
+  border: 3px solid #1b75bc;
+  margin: 0 1rem;
+  padding: 0 1rem;
+}
+
+.heading {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: #1b75bc;
+  font-weight: bold;
+}
+
+.name {
+  font-weight: bold;
+  font-size: 1.3rem;
+  color: #333;
+}

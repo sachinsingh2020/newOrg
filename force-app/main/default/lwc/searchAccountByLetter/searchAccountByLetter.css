@@ -1,0 +1,21 @@
+.letter-filter {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: right;
+  padding-right: 1rem;
+}
+
+.letter {
+  font-size: 12px;
+  color: rgba(16, 135, 204, 0.877);
+  cursor: pointer;
+}
+
+.letter:hover {
+  border-bottom: 1px solid rgba(16, 135, 204, 0.877);
+  font-weight: bold;
+}
+
+.container {
+  padding: 0 1rem;
+}

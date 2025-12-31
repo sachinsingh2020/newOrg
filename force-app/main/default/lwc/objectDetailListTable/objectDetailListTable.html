@@ -1,0 +1,127 @@
+<template>
+  <template if:true={page1}>
+    <lightning-card>
+      <div class="page1-container">
+        <h2 class="page-heading">Step 1: Select an Object</h2>
+
+        <lightning-combobox
+          class="object-combobox"
+          name="objectList"
+          label="Select Object"
+          value={selectedValue}
+          placeholder="Choose an option"
+          options={ObjectList}
+          onchange={handleChange}
+        ></lightning-combobox>
+
+        <div class="btn-container">
+          <div class="btn">
+            <lightning-button
+              label="Next"
+              variant="brand"
+              onclick={handleNextPage1}
+            >
+            </lightning-button>
+          </div>
+        </div>
+      </div>
+    </lightning-card>
+  </template>
+
+  <template if:true={page2}>
+    <lightning-card>
+      <div class="page2-container">
+        <h2 class="page-heading">Step 2: Select Fields</h2>
+
+        <lightning-dual-listbox
+          class="dual-listbox"
+          name="picklist"
+          label="Select Fields"
+          source-label="Available"
+          selected-label="Selected"
+          options={fieldList}
+          value={selectedFields}
+          onchange={handleFieldChange}
+        ></lightning-dual-listbox>
+
+        <div class="btn-container2">
+          <div class="btn">
+            <lightning-button
+              label="Back"
+              variant="brand"
+              onclick={handleBackPage2}
+            >
+            </lightning-button>
+          </div>
+          <div class="btn">
+            <lightning-button
+              label="Next"
+              variant="brand"
+              onclick={handleNextPage2}
+            >
+            </lightning-button>
+          </div>
+        </div>
+      </div>
+    </lightning-card>
+  </template>
+
+  <template if:true={page3}>
+    <lightning-card>
+      <div class="page3-container">
+        <h2 class="page-heading">Step 3: Preview & Sort Data</h2>
+
+        <lightning-combobox
+          class="object-combobox2"
+          name="fieldFilterList"
+          label="Select Field to sort the table"
+          value={selectedFieldValue}
+          placeholder="Choose an option"
+          options={actualSelectedFields}
+          onchange={handleSelectedFieldChange}
+        ></lightning-combobox>
+
+        <div class="btn">
+          <lightning-button
+            label="Sort the table"
+            variant="brand"
+            onclick={handleSortTable}
+          ></lightning-button>
+        </div>
+
+        <lightning-input
+          label="Write number of records to Showcase"
+          type="text"
+          value={numberOfRecordsToShow}
+          onchange={handleRecordInputChange}
+        >
+        </lightning-input>
+
+        <div class="btn">
+          <lightning-button
+            label="Apply"
+            variant="brand"
+            onclick={handleNumberOfRecords}
+          ></lightning-button>
+        </div>
+
+        <lightning-datatable
+          key-field="id"
+          data={slicedNumberOfRecords}
+          columns={columns}
+          hide-checkbox-column="true"
+        >
+        </lightning-datatable>
+        <div class="btn-container2">
+          <div class="btn">
+            <lightning-button
+              label="Back"
+              variant="brand"
+              onclick={handleBackPage3}
+            ></lightning-button>
+          </div>
+        </div>
+      </div>
+    </lightning-card>
+  </template>
+</template>

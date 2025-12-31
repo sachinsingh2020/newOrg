@@ -1,0 +1,18 @@
+<apex:page standardController="Trainer__c">
+    <apex:form >
+    	<apex:pageBlock title="Trainer Details">
+            <apex:pageBlockSection >
+             	<apex:inputField value="{!Trainer__c.Name}" />
+                <apex:inputField value="{!Trainer__c.Email__c}" />
+            </apex:pageBlockSection>
+            <apex:pageBlockButtons >
+            	<apex:commandButton value="Save" action="{!save}" />
+                
+                <apex:commandButton value="Delete" action="{!delete}" rendered="{!NOT(ISNULL(Trainer__c.Id))}" />
+                
+                <apex:commandButton value="Cancel" action="{!cancel}" />
+                
+            </apex:pageBlockButtons>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>
