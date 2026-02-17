@@ -1,0 +1,268 @@
+<template>
+  <lightning-card>
+    <lightning-tabset>
+      <lightning-tab label="Apply Here For a Request">
+        <lightning-card class="cardPadding">
+          <div class="RequestTypeDropDown">
+            <lightning-combobox
+              name="RequestType"
+              label="Request Type"
+              value={selectedRequestType}
+              options={picklistRequestTypeOptions}
+              onchange={handleRequestTypePicklistChange}
+              placeholder="Select a Request Type"
+            >
+            </lightning-combobox>
+          </div>
+
+          <div class="container">
+            <template if:true={isLeaveSelected}>
+              <div class="heading">Leave Request Form</div>
+              <lightning-record-form
+                object-api-name="Leave__c"
+                fields={leaveObjectFields}
+                mode="edit"
+                onsuccess={handleLeaveCreationSuccess}
+              >
+              </lightning-record-form>
+            </template>
+
+            <template if:true={isWFHSelected}>
+              <div class="heading">Work From Home Request Form</div>
+              <lightning-record-form
+                object-api-name="Work_From_Home__c"
+                fields={workFromHomeObjectFields}
+                mode="edit"
+                onsuccess={handleWorkFromHomeCreationSuccess}
+              >
+              </lightning-record-form>
+            </template>
+
+            <template if:true={isLaptopIssueSelected}>
+              <div class="heading">Laptop Issue Request Form</div>
+              <lightning-record-form
+                object-api-name="Laptop_Issue__c"
+                fields={laptopIssueObjectFields}
+                mode="edit"
+                onsuccess={handleLaptopIssueCreationSuccess}
+              >
+              </lightning-record-form>
+            </template>
+          </div>
+        </lightning-card>
+      </lightning-tab>
+
+      <lightning-tab label="Leave Request History">
+        <lightning-card title="Leave Requests">
+          <lightning-datatable
+            key-field="Id"
+            data={leaveObjectData}
+            columns={columnForLeaveObject}
+            onrowaction={handleRowAction}
+            hide-checkbox-column
+          >
+          </lightning-datatable>
+        </lightning-card>
+      </lightning-tab>
+
+      <lightning-tab label="Work From Home Request History">
+        <lightning-card title="WFH Requests">
+          <lightning-datatable
+            key-field="Id"
+            data={WFHObjectData}
+            columns={columnForWFHObject}
+            onrowaction={handleRowAction}
+            hide-checkbox-column
+          >
+          </lightning-datatable>
+        </lightning-card>
+      </lightning-tab>
+
+      <lightning-tab label="Laptop Issues Request History">
+        <lightning-card title="Laptop Issues">
+          <lightning-datatable
+            key-field="Id"
+            data={laptopIssueData}
+            columns={columnForLaptopIssueObject}
+            onrowaction={handleRowAction}
+            hide-checkbox-column
+          >
+          </lightning-datatable>
+        </lightning-card>
+      </lightning-tab>
+    </lightning-tabset>
+  </lightning-card>
+
+  <template if:true={isEditModalOpen}>
+    <section role="dialog" class="slds-modal slds-fade-in-open">
+      <div class="slds-modal__container">
+        <header class="slds-modal__header">
+          <h2 class="slds-text-heading_medium">Edit Record</h2>
+        </header>
+
+        <div class="slds-modal__content slds-p-around_medium">
+          <template if:true={selectedLeaveObjectEdit}>
+            <lightning-input
+              label="Employee Name"
+              value={leaveForm.name}
+              onchange={handleLeaveChange}
+              data-field="name"
+            >
+            </lightning-input>
+
+            <lightning-input
+              type="email"
+              label="Employee Email"
+              value={leaveForm.email}
+              onchange={handleLeaveChange}
+              data-field="email"
+            >
+            </lightning-input>
+
+            <lightning-combobox
+              label="Leave Type"
+              value={leaveForm.leaveType}
+              options={leaveTypeOptions}
+              onchange={handleLeaveChange}
+              data-field="leaveType"
+            >
+            </lightning-combobox>
+
+            <lightning-input
+              type="date"
+              label="Start Date"
+              value={leaveForm.startDate}
+              onchange={handleLeaveChange}
+              data-field="startDate"
+            >
+            </lightning-input>
+
+            <lightning-input
+              type="date"
+              label="End Date"
+              value={leaveForm.endDate}
+              onchange={handleLeaveChange}
+              data-field="endDate"
+            >
+            </lightning-input>
+
+            <lightning-textarea
+              label="Reason"
+              value={leaveForm.reason}
+              onchange={handleLeaveChange}
+              data-field="reason"
+            >
+            </lightning-textarea>
+
+            <div class="slds-m-top_medium slds-text-align_right">
+              <lightning-button
+                variant="brand"
+                label="Submit Leave"
+                onclick={submitLeaveForm}
+              >
+              </lightning-button>
+            </div>
+          </template>
+
+          <!-- WFH FORM -->
+          <template if:true={selectedWFHObjectEdit}>
+            <lightning-input
+              label="Employee Name"
+              value={wfhForm.name}
+              onchange={handleWFHChange}
+              data-field="name"
+            >
+            </lightning-input>
+
+            <lightning-input
+              type="email"
+              label="Employee Email"
+              value={wfhForm.email}
+              onchange={handleWFHChange}
+              data-field="email"
+            >
+            </lightning-input>
+
+            <lightning-input
+              type="date"
+              label="WFH Date"
+              value={wfhForm.date}
+              onchange={handleWFHChange}
+              data-field="date"
+            >
+            </lightning-input>
+
+            <lightning-textarea
+              label="Reason"
+              value={wfhForm.reason}
+              onchange={handleWFHChange}
+              data-field="reason"
+            >
+            </lightning-textarea>
+
+            <div class="slds-m-top_medium slds-text-align_right">
+              <lightning-button
+                variant="brand"
+                label="Submit WFH"
+                onclick={submitWFHForm}
+              >
+              </lightning-button>
+            </div>
+          </template>
+
+          <!-- LAPTOP ISSUE FORM -->
+          <template if:true={selectedlaptopIssueObjectEdit}>
+            <lightning-input
+              label="Employee Name"
+              value={laptopForm.name}
+              onchange={handleLaptopChange}
+              data-field="name"
+            >
+            </lightning-input>
+
+            <lightning-input
+              type="email"
+              label="Employee Email"
+              value={laptopForm.email}
+              onchange={handleLaptopChange}
+              data-field="email"
+            >
+            </lightning-input>
+
+            <lightning-combobox
+              label="Issue Type"
+              value={laptopForm.issueType}
+              options={issueTypeOptions}
+              onchange={handleLaptopChange}
+              data-field="issueType"
+            >
+            </lightning-combobox>
+
+            <lightning-textarea
+              label="Issue Description"
+              value={laptopForm.description}
+              onchange={handleLaptopChange}
+              data-field="description"
+            >
+            </lightning-textarea>
+
+            <div class="slds-m-top_medium slds-text-align_right">
+              <lightning-button
+                variant="brand"
+                label="Submit Issue"
+                onclick={submitLaptopForm}
+              >
+              </lightning-button>
+            </div>
+          </template>
+        </div>
+
+        <footer class="slds-modal__footer">
+          <lightning-button label="Close" onclick={closeModal}>
+          </lightning-button>
+        </footer>
+      </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+  </template>
+</template>
